@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useLanguage } from '@/lib/i18n';
 
 export default function Hero() {
@@ -11,6 +12,19 @@ export default function Hero() {
     <section className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background layers */}
       <div className="absolute inset-0 bg-bg" />
+      {/* Real factory photo */}
+      <div className="absolute inset-0 overflow-hidden">
+        <Image
+          src="/images/production.jpg"
+          alt="Hongrui factory — injection machines"
+          fill
+          className="object-cover object-center opacity-20"
+          priority
+          sizes="100vw"
+        />
+      </div>
+      {/* Dark gradient overlay for text legibility */}
+      <div className="absolute inset-0 bg-gradient-to-r from-bg via-bg/80 to-bg/40" />
       <div className="absolute inset-0 industrial-texture" />
 
       {/* Geometric accent lines */}

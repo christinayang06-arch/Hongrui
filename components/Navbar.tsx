@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/lib/i18n';
@@ -44,14 +45,15 @@ export default function Navbar() {
       >
         <nav className="max-w-7xl mx-auto px-6 md:px-12 h-16 md:h-20 flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="group flex items-center gap-2">
-            <span className="label-ui text-2xl md:text-3xl text-text-primary tracking-[0.15em] group-hover:text-gold transition-colors duration-300">
-              HONGRUI
-            </span>
-            <span className="hidden sm:block w-px h-5 bg-gold/30 mx-1" />
-            <span className="hidden sm:block font-inter text-[10px] text-text-muted uppercase tracking-widest leading-tight">
-              Shoe<br />Materials
-            </span>
+          <Link href="/" className="group flex items-center">
+            <Image
+              src="/images/logo.png"
+              alt="Hongrui Solemaker"
+              width={160}
+              height={60}
+              className="h-10 w-auto object-contain brightness-0 invert group-hover:brightness-[0.85] group-hover:sepia group-hover:saturate-[3] group-hover:hue-rotate-[5deg] transition-all duration-300"
+              priority
+            />
           </Link>
 
           {/* Desktop Nav */}
@@ -101,7 +103,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-bg/97 backdrop-blur-xl flex flex-col pt-28 px-8 pb-8"
+            className="fixed inset-0 z-40 bg-bg/97 backdrop-blur-xl flex flex-col pt-24 px-8 pb-8"
           >
             <nav className="flex flex-col gap-6 mt-8">
               {navLinks.map(({ href, label }) => (

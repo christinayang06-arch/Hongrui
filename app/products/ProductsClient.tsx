@@ -3,9 +3,20 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useLanguage } from '@/lib/i18n';
 import FadeIn from '@/components/FadeIn';
 import clsx from 'clsx';
+
+// One real image per product tab (index 0–5)
+const TAB_IMAGES = [
+  '/images/products1.jpg',   // TPR/TPU
+  '/images/products2.jpg',   // Rubber & PVC
+  '/images/products3.jpg',   // Co-mold
+  '/images/products4.jpg',   // Stock Fitting
+  '/images/products5.jpg',   // Sole Cutting
+  '/images/products6.jpg',   // EVA Processing
+];
 
 export default function ProductsClient() {
   const { t } = useLanguage();
@@ -66,20 +77,19 @@ export default function ProductsClient() {
               transition={{ duration: 0.35 }}
               className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start"
             >
-              {/* Left: Category Hero Image Placeholder */}
+              {/* Left: Product Image */}
               <div>
-                <div
-                  className="w-full aspect-[4/3] bg-bg-surface border border-gold-border flex flex-col items-center justify-center gap-4 mb-8"
-                  style={{
-                    background: `linear-gradient(135deg, #141414 0%, #1a1a1a 100%)`,
-                  }}
-                >
-                  <div className="text-center">
-                    <div className="w-12 h-px bg-gold/40 mx-auto mb-6" />
-                    <span className="label-ui text-lg text-text-muted tracking-[0.2em]">
-                      {active.hero}
-                    </span>
-                    <div className="w-12 h-px bg-gold/40 mx-auto mt-6" />
+                <div className="w-full aspect-[4/3] relative overflow-hidden border border-gold-border mb-8 bg-bg-surface">
+                  <Image
+                    src={TAB_IMAGES[activeTab]}
+                    alt={active.hero}
+                    fill
+                    className="object-cover object-center transition-transform duration-700 hover:scale-105"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                  />
+                  {/* Gold label overlay */}
+                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-bg/80 to-transparent px-6 py-4">
+                    <span className="label-ui text-xs text-gold/80 tracking-[0.2em]">{active.hero}</span>
                   </div>
                 </div>
 
