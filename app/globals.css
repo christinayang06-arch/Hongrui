@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0d0d0d;
+    color: #f5f5f0;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(201, 169, 110, 0.3);
+    color: #f5f5f0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0d0d0d;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(201, 169, 110, 0.3);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(201, 169, 110, 0.5);
+  }
+}
+
+@layer components {
+  .gold-border {
+    border: 1px solid rgba(201, 169, 110, 0.2);
+  }
+
+  .gold-border-hover {
+    @apply transition-all duration-300;
+    border: 1px solid rgba(201, 169, 110, 0.2);
+  }
+
+  .gold-border-hover:hover {
+    border-color: rgba(201, 169, 110, 0.6);
+    box-shadow: 0 0 20px rgba(201, 169, 110, 0.08);
+  }
+
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-20 py-20 md:py-28;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .heading-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    @apply font-light tracking-tight;
+  }
+
+  .label-ui {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    @apply tracking-widest;
+  }
+
+  .btn-gold {
+    @apply label-ui text-sm px-6 py-3 border border-gold text-gold transition-all duration-300;
+  }
+
+  .btn-gold:hover {
+    background-color: #C9A96E;
+    color: #0d0d0d;
+  }
+
+  .btn-gold-solid {
+    @apply label-ui text-sm px-6 py-3 bg-gold text-bg transition-all duration-300;
+    color: #0d0d0d;
+  }
+
+  .btn-gold-solid:hover {
+    background-color: #e0c080;
+  }
+
+  .industrial-texture {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
